@@ -537,16 +537,33 @@ Successful funded swap execution has not been demonstrated and is outside the cu
 
 ---
 
+
 ## Screenshots
 
-Screenshots will be added before final hackathon submission.
+### 1. Tokenized Equity Market Dashboard
 
-Planned screenshots:
+Discover tokenized equities, monitor market prices, trading volumes, and market movements using CoinGecko.
 
-1. Tokenized equity market dashboard.
-2. Market and liquidity intelligence.
-3. Token authority intelligence.
-4. Transaction review and simulation diagnostics.
+![StockChain Dashboard](screenshots/Dashboard.png)
+
+### 2. Market Intelligence
+
+Analyze on-chain liquidity, trading activity, DEX distribution, and liquidity concentration.
+
+![Market Intelligence](screenshots/MarketIntelligence.png)
+
+### 3. Liquidity Pool Explorer
+
+Explore individual Solana liquidity pools, reported reserves, trading volumes, and transaction activity.
+
+![Liquidity Pools](screenshots/LiquidityPool.png)
+
+### 4. Token Authority Intelligence
+
+Inspect Solana token authorities, Token-2022 extensions, and associated risk indicators.
+
+![Token Authority Intelligence](screenshots/TokenAuthorityIntelligence.png)
+
 
 ---
 
