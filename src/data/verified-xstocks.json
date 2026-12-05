@@ -1,0 +1,62 @@
+{
+  "alphabet-xstock": {
+    "name": "Alphabet xStock",
+    "symbol": "GOOGLX",
+    "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+    "decimals": 8
+  },
+  "amazon-xstock": {
+    "name": "Amazon xStock",
+    "symbol": "AMZNX",
+    "mint": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg",
+    "decimals": 8
+  },
+  "apple-xstock": {
+    "name": "Apple xStock",
+    "symbol": "AAPLX",
+    "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+    "decimals": 8
+  },
+  "coinbase-xstock": {
+    "name": "Coinbase xStock",
+    "symbol": "COINX",
+    "mint": "Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu",
+    "decimals": 8
+  },
+  "meta-xstock": {
+    "name": "Meta xStock",
+    "symbol": "METAX",
+    "mint": "Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu",
+    "decimals": 8
+  },
+  "microsoft-xstock": {
+    "name": "Microsoft xStock",
+    "symbol": "MSFTX",
+    "mint": "XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX",
+    "decimals": 8
+  },
+  "nasdaq-xstock": {
+    "name": "Nasdaq xStock",
+    "symbol": "QQQX",
+    "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+    "decimals": 8
+  },
+  "nvidia-xstock": {
+    "name": "NVIDIA xStock",
+    "symbol": "NVDAX",
+    "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+    "decimals": 8
+  },
+  "sp500-xstock": {
+    "name": "SP500 xStock",
+    "symbol": "SPYX",
+    "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+    "decimals": 8
+  },
+  "tesla-xstock": {
+    "name": "Tesla xStock",
+    "symbol": "TSLAX",
+    "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+    "decimals": 8
+  }
+}

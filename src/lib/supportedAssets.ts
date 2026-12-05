@@ -1,19 +1,39 @@
 
-export const SUPPORTED_ASSETS = {
-  "nvidia-xstock": {
-    name: "NVIDIA xStock",
-    symbol: "NVDAX",
-    mint: "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
-    decimals: 8,
-  },
-} as const;
+import "server-only";
 
-export function getSupportedAsset(id: string) {
-  if (!Object.hasOwn(SUPPORTED_ASSETS, id)) {
+import verifiedAssets from "@/data/verified-xstocks.json";
+
+export interface SupportedAsset {
+  name: string;
+  symbol: string;
+  mint: string;
+  decimals: number;
+}
+
+export const SUPPORTED_ASSETS: Readonly<
+  Record<string, SupportedAsset>
+> = Object.freeze(verifiedAssets);
+
+export function getSupportedAsset(
+  id: string,
+): SupportedAsset | null {
+  if (
+    !Object.prototype.hasOwnProperty.call(
+      SUPPORTED_ASSETS,
+      id,
+    )
+  ) {
     return null;
   }
 
-  return SUPPORTED_ASSETS[
-    id as keyof typeof SUPPORTED_ASSETS
-  ];
+  return SUPPORTED_ASSETS[id];
+}
+
+export function getSupportedAssets() {
+  return Object.entries(SUPPORTED_ASSETS).map(
+    ([id, asset]) => ({
+      id,
+      ...asset,
+    }),
+  );
 }

@@ -12,6 +12,7 @@ import { getSupportedAsset } from "@/lib/supportedAssets";
 import { inspectTransactionSecurity } from "@/lib/transactionSecurity";
 
 import { simulateSwapTransaction } from "@/lib/transactionSimulation";
+import { inspectTokenRisk } from "@/lib/tokenRisk";
 
 const OrderSchema = z.object({
   assetId: z.string().regex(/^[a-z0-9-]{1,150}$/),
@@ -107,6 +108,16 @@ export async function POST(request: Request) {
   }
 
   try {
+    const mintInfo = await inspectTokenRisk(asset.mint);
+
+    if (
+      mintInfo.mint !== asset.mint ||
+      mintInfo.isInitialized !== true ||
+      mintInfo.decimals !== asset.decimals ||
+      mintInfo.tokenStandard !== "Token-2022"
+    ) {
+      throw new Error("Asset mint validation failed");
+    }
     const balance = await getWalletBalance(taker);
 
     const hasEnoughUSDC = BigInt(balance.usdcRaw) >= BigInt(rawAmount);

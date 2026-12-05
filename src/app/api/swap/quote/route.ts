@@ -1,7 +1,7 @@
-
 import { NextResponse } from "next/server";
 import { PublicKey } from "@solana/web3.js";
 import { z } from "zod";
+import { getSupportedAsset } from "@/lib/supportedAssets";
 
 import { coingeckoFetch } from "@/lib/coingecko";
 import { getSwapOrder, USDC_MINT } from "@/lib/jupiter";
@@ -34,19 +34,12 @@ function toBaseUnits(amount: string): string {
   ).toString();
 }
 
-function fromBaseUnits(
-  amount: string,
-  decimals: number
-): string {
+function fromBaseUnits(amount: string, decimals: number): string {
   const raw = amount.padStart(decimals + 1, "0");
 
   if (decimals === 0) return raw;
 
-  return (
-    raw.slice(0, -decimals) +
-    "." +
-    raw.slice(-decimals)
-  );
+  return raw.slice(0, -decimals) + "." + raw.slice(-decimals);
 }
 
 export async function GET(request: Request) {
@@ -63,7 +56,7 @@ export async function GET(request: Request) {
         success: false,
         error: "Invalid asset or USDC amount",
       },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
@@ -80,7 +73,7 @@ export async function GET(request: Request) {
         success: false,
         error: "Amount must be between 0.1 and 1000 USDC",
       },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
@@ -94,13 +87,12 @@ export async function GET(request: Request) {
         community_data: "false",
         developer_data: "false",
         sparkline: "false",
-      }
+      },
     );
 
     const mint = asset.platforms?.solana;
 
-    const decimals =
-      asset.detail_platforms?.solana?.decimal_place;
+    const decimals = asset.detail_platforms?.solana?.decimal_place;
 
     if (
       !mint ||
@@ -114,19 +106,33 @@ export async function GET(request: Request) {
           success: false,
           error: "Solana asset metadata unavailable",
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     const outputMint = new PublicKey(mint).toBase58();
+    const supportedAsset = getSupportedAsset(assetId);
 
+    if (
+      supportedAsset &&
+      (supportedAsset.mint !== outputMint ||
+        supportedAsset.decimals !== decimals)
+    ) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Verified asset metadata mismatch",
+        },
+        { status: 409 },
+      );
+    }
     if (outputMint === USDC_MINT) {
       return NextResponse.json(
         {
           success: false,
           error: "Input and output tokens must differ",
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -151,18 +157,11 @@ export async function GET(request: Request) {
           outputDecimals: decimals,
 
           inputAmount: amount,
-          outputAmount: fromBaseUnits(
-            order.outAmount,
-            decimals
-          ),
+          outputAmount: fromBaseUnits(order.outAmount, decimals),
 
-          minimumOutput: fromBaseUnits(
-            order.otherAmountThreshold,
-            decimals
-          ),
+          minimumOutput: fromBaseUnits(order.otherAmountThreshold, decimals),
 
-          priceImpactPercent:
-            Number.isFinite(impact) ? impact : null,
+          priceImpactPercent: Number.isFinite(impact) ? impact : null,
 
           slippageBps: order.slippageBps,
           feeBps: order.feeBps,
@@ -180,7 +179,7 @@ export async function GET(request: Request) {
         headers: {
           "Cache-Control": "no-store",
         },
-      }
+      },
     );
   } catch {
     console.warn("Jupiter quote request failed");
@@ -190,7 +189,7 @@ export async function GET(request: Request) {
         success: false,
         error: "Unable to fetch swap quote",
       },
-      { status: 502 }
+      { status: 502 },
     );
   }
 }
