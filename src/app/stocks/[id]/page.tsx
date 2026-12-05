@@ -339,8 +339,7 @@ function StockDetails() {
             </div>
           </aside>
         </div>
-        <MarketIntelligence id={id} />
-
+        
         <TokenRiskIntelligence key={id} id={id} /><MarketIntelligence id={id} />
         <footer className="mt-10 border-t border-slate-800 pt-5 text-xs text-slate-500">
           <a
