@@ -8,7 +8,6 @@ import {
   ArrowLeft,
   ExternalLink,
   Copy,
-  Wallet,
   ShieldAlert,
 } from "lucide-react";
 import MarketIntelligence from "@/components/MarketIntelligence";
@@ -217,8 +216,8 @@ function StockDetails() {
           </p>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-3">
-          <div className="space-y-6 lg:col-span-2">
+        <div className="grid items-start gap-6 lg:grid-cols-3">
+          <div className="min-w-0 space-y-6 lg:col-span-2">
             <PriceChart id={asset.id} />
 
             <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
@@ -239,7 +238,7 @@ function StockDetails() {
             </div>
           </div>
 
-          <aside className="space-y-5">
+          <aside className="min-w-0 space-y-5">
             <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-5">
               <h3 className="text-lg font-semibold">
                 Solana Asset
@@ -303,23 +302,6 @@ function StockDetails() {
               )}
             </div>
 
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-5">
-              <h3 className="text-lg font-semibold">
-                <SwapPanel
-                  key={id}
-                  assetId={id}
-                  symbol={asset.symbol}
-                />
-              </h3>
-
-              <button
-                disabled
-                className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-slate-800 py-3 font-semibold text-slate-400"
-              >
-                <Wallet size={18} />
-                Wallet — Coming soon
-              </button>
-            </div>
 
             <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-4">
               <div className="flex items-center gap-2 text-amber-400">
@@ -339,8 +321,24 @@ function StockDetails() {
             </div>
           </aside>
         </div>
-        
-        <TokenRiskIntelligence key={id} id={id} /><MarketIntelligence id={id} />
+
+        <div className="mt-8 min-w-0">
+          <SwapPanel
+            key={id}
+            assetId={id}
+            symbol={asset.symbol}
+          />
+        </div>
+
+        <MarketIntelligence
+          key={`market-${id}`}
+          id={id}
+        />
+
+        <TokenRiskIntelligence
+          key={`risk-${id}`}
+          id={id}
+        />
         <footer className="mt-10 border-t border-slate-800 pt-5 text-xs text-slate-500">
           <a
             href="https://www.coingecko.com/en/api"
